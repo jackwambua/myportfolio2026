@@ -153,6 +153,11 @@ const services = [
     price: 1000,
     icon: "fa-spa",
   },
+  {
+    name: "Fade Cuts",
+    price: 300,
+    icon: "fa-user",
+  },
 ];
 
 const pricingGrid = document.querySelector(".pricing-grid");
