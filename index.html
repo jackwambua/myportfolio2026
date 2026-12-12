@@ -277,137 +277,36 @@
 
 <!--  MY PROJECTS -->
 <section id="projects" class="projects fade-in">
-
   <div class="container">
 
-    <h2 class="section-title">Projects</h2>
-    <div class="projects-grid">
+    <h2 class="section-title">My Current Projects</h2>
 
-      <!-- Project 1 -->
-      <div class="project-card">
+     <div class="project-search">
+      <input
+     type="search"
+     id="projectSearch"
+     placeholder="Search My Projects..."
+     aria-label="Search project">
+     </div>
 
-        <div class="project-image">
-          <img src="images/hero.jpeg"
-           alt="screenshot of a personal website showcasing header and hero sections." loading="lazy" width="400" height="300">
-        </div>
+     <div class="project--filters">
+      <button type="button" class="filter-btn active" data-category="all">ALL</button>
 
-        <div class="project-content">
+      <button type="button" class="filter-btn" data-category="Web Development">Web Development</button>
 
-          <h3>Personal Portfolio</h3>
-
-          <p>
-            A responsive personal website built with HTML,
-            CSS and JavaScript.
-          </p>
-
-          <div class="project-buttons">
-
-            <a href="index.html"
-               target="_blank"
-               class="btn">
-              Live Demo
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- Project 2 -->
-      <div class="project-card">
-
-        <div class="project-image">
-          <img src="images/barbershop-hero.jpeg"
-               alt="Screenshot of a barbershop website displaying header and hero sections" loading="lazy" width="400" height="300">
-        </div>
-
-        <div class="project-content">
-
-          <h3>Barbershop Website</h3>
-
-          <p>
-            Modern responsive barbershop website with pricing section, services section, and gallery layout.
-          </p>
-
-          <div class="project-buttons">
-
-            <a href="barbershop/index.html"
-               target="_blank"
-               class="btn">
-              Live Demo
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- Project 3 -->
-      <div class="project-card">
-
-        <div class="project-image">
-          <img src="images/wpls.jpeg"
-               alt="Screenshot of an educational tutoring institution website with structured sections for language programs, courses, and institutional information" loading="lazy" width="400" height="300">
-        </div>
-
-        <div class="project-content">
-
-          <h3>Tutoring Institution Website</h3>
-
-          <p>
-            Educational website template designed for language and
-            tutoring institutions with structured sections.
-          </p>
-
-          <div class="project-buttons">
-
-            <a href="WPLS/index.html"
-               target="_blank"
-               class="btn">
-              Live Demo
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      <!-- Project 4 -->
-       <div class="project-card">
-
-        <div class="project-image">
-          <img src="AmaniARTS/assets/images/AAhero.jpeg" 
-          alt="screenshot of a carpentry landing page portraying header and hero sections." loading="lazy" width="400" height="300">
-        </div>
-
-        <div  class="project-content">
-
-          <h3>Carpentry Workshop Website</h3>
-
-          <p>Carpentry landing page template designed for portraying carpenter's craftmanship through clearly separate and well-structured sections.
-             </p>
-
-             <div class="project-buttons">
-               <a href="AmaniARTS/index.html"
-               target="_blank"
-               class="btn">
-              Live Demo
-            </a>
-            
-         </div>
-        </div>
-       </div>
-
-
-    </div>
-
-  </div>
-
+      <button
+      type="button"
+      class="filter-btn"
+      data-category="Business Website">Business Website</button>
+     </button>
+     </div>
+     
+     <button type="button" id="clearSearch">Clear Search</button>
+    <p id="projectCount" aria-live="polite"></p>
+         <p id="noProjectsMessage" hidden>
+      No projects found. Try another search.
+     </p>
+     <div class="projects-grid"></div>
 </section>
  
   

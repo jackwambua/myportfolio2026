@@ -158,11 +158,35 @@ const services = [
     price: 300,
     icon: "fa-user",
   },
+  {
+    name: "Clean Bald",
+    price: 350,
+    icon: "fa-user",
+  },
 ];
 
 const pricingGrid = document.querySelector(".pricing-grid");
+//map() method for discounted Prices
+const discountedServices = services.map((service) => {
+  return {
+    name: service.name,
+    price: service.price - 100,
+    icon: service.icon,
+  };
+});
+console.log(pricingGrid);
+console.log(discountedServices);
 
-services.forEach(function (service) {
+discountedServices.forEach(function (service) {
+  console.log(service.name, service.price);
+
+  //filter() for conditioned services
+  const affordableServices = services.filter(function (service) {
+    return service.price <= 800;
+  });
+
+  console.log(affordableServices);
+
   const card = document.createElement("article");
 
   card.classList.add("card");
@@ -194,4 +218,5 @@ bookButtons.forEach(function (button) {
       block: "center",
     });
   });
+  console.log(bookButtons);
 });

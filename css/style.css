@@ -1141,6 +1141,63 @@ nav ul li a {
   color: #fff;
 }
 
+/* Project Filter Button */
+.filter-btn {
+  padding: 9px 18px;
+  margin: 5px;
+  border: 1px solid #14b8a6;
+  border-radius: 6px;
+  background: transparent;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.ctive {
+  background: #14b8a6;
+  color: #ffffff;
+  border-color: #14b8a6;
+}
+
+.filter-btn.active {
+  background-color: #14b8a6;
+  color: #ffffff;
+  border-color: #14b8a6;
+}
+#clearSearch {
+  padding: 8px 16px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#clearSeach:hover {
+  background: #0c9b79;
+}
+
+/* === Dark Mode ==== */
+.dark-mode.filter-btn {
+  background-color: #1e293b;
+  color: #f8faf8;
+  border: 1px solid #475569;
+}
+
+/* === Hover and Active states === */
+.dark-mode.filter-btn:hover,
+.dark-mode.filter-btn:active {
+  background-color: #05555f;
+  color: #0f172a;
+  border-color: #14b8a6;
+}
+
 /*PRICING SECTION*/
 .pricing-section {
   padding: 100px 20px;

@@ -251,10 +251,162 @@ if (messageBox) {
 
     if (length >= 500) {
       counter.textContent = `${length} / 500 characters`;
-    }
-
-    if (length >= 500) {
+    } else {
       counter.textContent = "Maximum 500 characters";
     }
   });
 }
+
+// * PROJECTS SEARCH *//
+const projectSearch = document.querySelector("#projectSearch");
+console.log(projectSearch);
+const clearSearch = document.querySelector("#clearSearch");
+const noProjectsMessage = document.querySelector("#noProjectsMessage");
+
+//Search Projects
+projectSearch.addEventListener("input", function () {
+  const searchTerm = projectSearch.value.toLowerCase().trim();
+
+  const projectCards = document.querySelectorAll(".project-card");
+
+  const projectCount = document.querySelector("#projectCount");
+
+  const matchingCards = Array.from(projectCards).filter(function (card) {
+    return card.textContent.toLowerCase().includes(searchTerm);
+  });
+
+  Array.from(projectCards).forEach(function (card) {
+    card.style.display = matchingCards.includes(card) ? "" : "none";
+
+    noProjectsMessage.hidden = matchingCards.length > 0;
+
+    const count = matchingCards.length;
+
+    projectCount.textContent = `${count} ${count === 1 ? "project" : "projects"} found`;
+  });
+
+  //Clear Search
+  clearSearch.addEventListener("click", function () {
+    projectSearch.value = "";
+    projectSearch.dispatchEvent(new Event("input")); //dispatchEvent() helps us to use the existing input event listener instead of repeating ALL filtering, counter and message logic.
+  });
+});
+//JS Generated Cards
+const projectsGrid = document.querySelector(".projects-grid");
+console.log(projectsGrid);
+
+const project1 = {
+  title: "Personal Portfolio",
+  image: "images/hero.jpeg",
+  description:
+    "A Responsive personal website built with HTML, CSS and JavaScript.",
+  liveDemo: "index.html",
+  category: "Web Development",
+};
+
+console.log(project1.title);
+console.log(project1.image);
+console.log(project1.description);
+console.log(project1.liveDemo);
+
+const project2 = {
+  title: "Barbershop Website",
+  image: "images/barbershop-hero.jpeg",
+  description: " A responsive website for a modern barbershop.",
+  liveDemo: "barbershop/index.html",
+  category: "Web Development",
+};
+
+const project3 = {
+  title: "Tutoring Institution Website",
+  image: "images/wpls.jpeg",
+  description: "A responsive website for a tutoring institution.",
+  liveDemo: "WPLS/index.html",
+  category: "Web Development",
+};
+
+const project4 = {
+  title: "AmaniARTS",
+  image: "AmaniARTS/assets/images/AAhero.jpeg",
+  description: " A responsive website for a carpentry workshop.",
+  liveDemo: "AmaniARTS/index.html",
+  category: "Business Website",
+};
+
+const projects = [project1, project2, project3, project4];
+console.log(projects);
+
+function renderProjects() {
+  projects.forEach(function (project) {
+    const newProject = document.createElement("div");
+
+    newProject.classList.add("project-card");
+
+    newProject.innerHTML = `
+<div class="project-image">
+ <img src="${project.image}"
+alt="${project.title}"
+width:"400"
+height="300"
+loading="lazy"
+</div>
+
+<div class="project-content">
+<h3>${project.title}</h3>
+<p class="project-category">${project.category}</p>
+<p>${project.description}</p>
+
+
+<div class="project-buttons">
+<a href="${project.liveDemo}"
+target="_blank"
+class="btn">
+Live Demo
+</a>
+</div>
+</div>
+`;
+    projectsGrid.appendChild(newProject);
+  });
+}
+renderProjects();
+
+//FILTER BUTTONS
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+const projectCards = document.querySelectorAll(".project-card");
+
+filterButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    console.log(button.dataset.category);
+
+    const selectedCategory = button.dataset.category;
+
+    console.log("Selected:", selectedCategory);
+
+    projectCards.forEach(function (card) {
+      const categoryElement = card.querySelector(".project-category");
+      if (categoryElement === null) {
+        console.warn("Missing category in:", card);
+        return;
+      }
+      const cardCategory = categoryElement.textContent.trim();
+      if (selectedCategory === "all" || cardCategory === selectedCategory) {
+        card.style.display = "";
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    const visibleProjects = Array.from(projectCards).filter(function (card) {
+      return card.style.display !== "none";
+    }).length;
+
+    projectCount.textContent = `${visibleProjects} ${visibleProjects === 1 ? "project" : "projects"} found`;
+
+    filterButtons.forEach(function (btn) {
+      btn.classList.remove("active");
+    });
+    button.classList.add("active");
+  });
+});
