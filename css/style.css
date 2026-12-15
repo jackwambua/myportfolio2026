@@ -1090,6 +1090,11 @@ nav ul li a {
   margin-bottom: 20px;
   line-height: 1.6;
 }
+@media (max-width: 600px) {
+  .project-content {
+    padding: 25px 16px;
+  }
+}
 
 /* BUTTON CONTAINER */
 .project-buttons {

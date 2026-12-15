@@ -29,9 +29,22 @@ faders.forEach((fader) => {
 ========================= */
 const toggleBtn = document.getElementById("theme-toggle");
 
+const savedTheme = localStorage.getItem("theme");
+
+//Restore saved preference
+if (savedTheme === "dark") {
+  document.body.classList.add("dark-mode");
+}
+
+//Toggle and Save Preference
 if (toggleBtn) {
   toggleBtn.addEventListener("click", () => {
     document.body.classList.toggle("dark-mode");
+
+    localStorage.setItem(
+      "theme",
+      document.body.classList.contains("dark-mode") ? "dark" : "light",
+    );
   });
 }
 /* =========================
@@ -170,28 +183,20 @@ topBtn.addEventListener("click", () => {
 
 //CONTACT FORM SUBMISSION
 const form = document.querySelector("#contact-form");
-
 const nameInput = document.querySelector("#from-name");
-
 const emailInput = document.querySelector("#from-email");
-
 const messageElement = document.querySelector("#message");
-
 form.addEventListener("submit", function (e) {
   console.log("JavaScript is working");
   e.preventDefault();
-
   // Validate name
   const name = nameInput.value.trim();
-
   if (name === "") {
     alert("Please enter your name.");
     return;
   }
-
   // Validate email
   const email = emailInput.value.trim();
-
   if (email === "") {
     alert("Please enter your email.");
     return;
@@ -200,15 +205,12 @@ form.addEventListener("submit", function (e) {
     alert("Please enter a valid email address.");
     return;
   }
-
   // Validate message
   const message = messageElement.value.trim();
-
   if (message === "") {
     alert("Please enter your message.");
     return;
   }
-
   if (!emailInput.validity.valid) {
     alert("Please enter a valid email address.");
     return;
@@ -217,7 +219,6 @@ form.addEventListener("submit", function (e) {
   emailjs.init({
     publicKey: "dW93icgjj9vu7snSg",
   });
-
   emailjs
     .sendForm("service_lv3z6sd", "template_880okis", form)
     .then(() => {
@@ -232,28 +233,18 @@ form.addEventListener("submit", function (e) {
 
 //MESSAGE CHARACTER COUNTER
 const messageBox = form.message;
-
 messageBox.maxLength = 500;
-
 if (messageBox) {
   const counter = document.createElement("small");
-
   counter.textContent = "0 characters";
-
   counter.classList.add("message-counter");
-
   messageBox.insertAdjacentElement("afterend", counter);
-
   messageBox.addEventListener("input", () => {
     const length = messageBox.value.length;
 
     counter.textContent = `${length}characters`;
 
-    if (length >= 500) {
-      counter.textContent = `${length} / 500 characters`;
-    } else {
-      counter.textContent = "Maximum 500 characters";
-    }
+    counter.textContent = `${length} / 500 characters`;
   });
 }
 
@@ -369,6 +360,7 @@ Live Demo
     projectsGrid.appendChild(newProject);
   });
 }
+
 renderProjects();
 
 //FILTER BUTTONS
@@ -382,14 +374,16 @@ filterButtons.forEach(function (button) {
 
     const selectedCategory = button.dataset.category;
 
-    console.log("Selected:", selectedCategory);
+    localStorage.setItem("projectCategory", selectedCategory);
 
+    console.log("Selected:", selectedCategory);
     projectCards.forEach(function (card) {
       const categoryElement = card.querySelector(".project-category");
       if (categoryElement === null) {
         console.warn("Missing category in:", card);
         return;
       }
+
       const cardCategory = categoryElement.textContent.trim();
       if (selectedCategory === "all" || cardCategory === selectedCategory) {
         card.style.display = "";
@@ -397,16 +391,22 @@ filterButtons.forEach(function (button) {
         card.style.display = "none";
       }
     });
-
     const visibleProjects = Array.from(projectCards).filter(function (card) {
       return card.style.display !== "none";
     }).length;
-
     projectCount.textContent = `${visibleProjects} ${visibleProjects === 1 ? "project" : "projects"} found`;
-
     filterButtons.forEach(function (btn) {
       btn.classList.remove("active");
     });
     button.classList.add("active");
   });
 });
+const savedCategory = localStorage.getItem("projectCategory");
+if (savedCategory) {
+  const savedButton = Array.from(filterButtons).find(
+    (button) => button.dataset.category === savedCategory,
+  );
+  if (savedCategory) {
+    savedButton.click();
+  }
+}
