@@ -1153,7 +1153,7 @@ nav ul li a {
   border: 1px solid #14b8a6;
   border-radius: 6px;
   background: transparent;
-  color: #0f172a;
+  color: #2f9e8f;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -1177,7 +1177,7 @@ nav ul li a {
   margin-top: 8px;
   border: none;
   border-radius: 6px;
-  background: #0f172a;
+  background: #dc1111;
   color: #ffffff;
   font-size: 13px;
   cursor: pointer;
@@ -1188,9 +1188,13 @@ nav ul li a {
   background: #0c9b79;
 }
 
+.dark-mode #clearSeach {
+  background: #0c9b79;
+}
+
 /* === Dark Mode ==== */
 .dark-mode.filter-btn {
-  background-color: #1e293b;
+  background-color: #14b8a6;
   color: #f8faf8;
   border: 1px solid #475569;
 }
@@ -1198,8 +1202,8 @@ nav ul li a {
 /* === Hover and Active states === */
 .dark-mode.filter-btn:hover,
 .dark-mode.filter-btn:active {
-  background-color: #05555f;
-  color: #0f172a;
+  background-color: #1b566a;
+  color: #ffffff;
   border-color: #14b8a6;
 }
 
