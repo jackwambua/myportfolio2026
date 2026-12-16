@@ -291,6 +291,9 @@ const project1 = {
   image: "images/hero.jpeg",
   description:
     "A Responsive personal website built with HTML, CSS and JavaScript.",
+  details:
+    "A personal portfolio designed to present my web development work, skills and professional profile in a responsive layout.",
+  technologies: ["HTML", "CSS", "JavaScript"],
   liveDemo: "index.html",
   category: "Web Development",
 };
@@ -304,6 +307,9 @@ const project2 = {
   title: "Barbershop Website",
   image: "images/barbershop-hero.jpeg",
   description: " A responsive website for a modern barbershop.",
+  details:
+    "A responsive barbershop website showcasing grooming services, pricing and an interactive appointment booking experience.",
+  technologies: ["HTML", "CSS", "JavaScript"],
   liveDemo: "barbershop/index.html",
   category: "Web Development",
 };
@@ -312,6 +318,9 @@ const project3 = {
   title: "Tutoring Institution Website",
   image: "images/wpls.jpeg",
   description: "A responsive website for a tutoring institution.",
+  details:
+    "A responsive website for a tutoring institute, presenting educational services, learning programmes and information for prospective students.",
+  technologies: ["HTML", "CSS", "JavaScript"],
   liveDemo: "WPLS/index.html",
   category: "Web Development",
 };
@@ -320,6 +329,9 @@ const project4 = {
   title: "AmaniARTS",
   image: "AmaniARTS/assets/images/AAhero.jpeg",
   description: " A responsive website for a carpentry workshop.",
+  details:
+    " A business website designed to portray carpentry services, completed work and the business's craftsmanship to potential customers.",
+  technologies: ["HTML", "CSS", "JavaScript"],
   liveDemo: "AmaniARTS/index.html",
   category: "Business Website",
 };
@@ -330,9 +342,7 @@ console.log(projects);
 function renderProjects() {
   projects.forEach(function (project) {
     const newProject = document.createElement("div");
-
     newProject.classList.add("project-card");
-
     newProject.innerHTML = `
 <div class="project-image">
  <img src="${project.image}"
@@ -346,7 +356,8 @@ loading="lazy"
 <h3>${project.title}</h3>
 <p class="project-category">${project.category}</p>
 <p>${project.description}</p>
-
+<p>${project.details}</p>
+<p>${project.technologies.join(" - ")}</p>
 
 <div class="project-buttons">
 <a href="${project.liveDemo}"
@@ -362,6 +373,61 @@ Live Demo
 }
 
 renderProjects();
+
+//PROJECT DETAILS MODAL
+const projectModal = document.getElementById("projectModal");
+const modalClose = document.getElementById("modalClose");
+
+const modalImage = document.getElementById("modalImage");
+const modalTitle = document.getElementById("modalTitle");
+const modalCategory = document.getElementById("modalCategory");
+const modalDetails = document.getElementById("modalDetails");
+const modalTechnologies = document.getElementById("modalTechnologies");
+const modalLiveDemo = document.getElementById("modalLiveDemo");
+
+projectsGrid.addEventListener("click", function (event) {
+  const card = event.target.closest(".project-card");
+
+  if (!card) return;
+
+  const projectIndex = Array.from(projectsGrid.children).indexOf(card);
+
+  const project = projects[projectIndex];
+
+  if (!project) return;
+
+  modalImage.src = project.image;
+  modalImage.alt = project.title;
+  modalTitle.textContent = project.title;
+  modalCategory.textContent = project.category;
+  modalDetails.textContent = project.details;
+  modalTechnologies.textContent = project.technologies.join(" - ");
+  modalLiveDemo.href = project.liveDemo;
+
+  projectModal.style.display = "flex";
+
+  document.documentElement.style.overflow = "hidden";
+
+  modalClose.addEventListener("click", function () {
+    projectModal.style.display = "none";
+
+    document.body.style.overflow = "";
+  });
+
+  projectModal.addEventListener("click", function (event) {
+    if (event.target === projectModal) {
+      projectModal.style.display = "none";
+
+      document.documentElement.style.overflow = "";
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      projectModal.style.display = "none";
+    }
+  });
+});
 
 //FILTER BUTTONS
 const filterButtons = document.querySelectorAll(".filter-btn");
