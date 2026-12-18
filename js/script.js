@@ -282,6 +282,7 @@ projectSearch.addEventListener("input", function () {
     projectSearch.dispatchEvent(new Event("input")); //dispatchEvent() helps us to use the existing input event listener instead of repeating ALL filtering, counter and message logic.
   });
 });
+
 //JS Generated Cards
 const projectsGrid = document.querySelector(".projects-grid");
 console.log(projectsGrid);
@@ -339,10 +340,15 @@ const project4 = {
 const projects = [project1, project2, project3, project4];
 console.log(projects);
 
+//Render Projects
 function renderProjects() {
   projects.forEach(function (project) {
     const newProject = document.createElement("div");
+
     newProject.classList.add("project-card");
+
+    newProject.dataset.projectIndex = projects.indexOf(project);
+
     newProject.innerHTML = `
 <div class="project-image">
  <img src="${project.image}"
@@ -385,17 +391,20 @@ const modalDetails = document.getElementById("modalDetails");
 const modalTechnologies = document.getElementById("modalTechnologies");
 const modalLiveDemo = document.getElementById("modalLiveDemo");
 
-projectsGrid.addEventListener("click", function (event) {
-  const card = event.target.closest(".project-card");
+const previousProject = document.getElementById("previousProject");
+const nextProject = document.getElementById("nextProject");
 
-  if (!card) return;
+let currentProjectIndex = 0;
+let visibleProjectIndexes = [];
 
-  const projectIndex = Array.from(projectsGrid.children).indexOf(card);
+//showProject()
+function showProject(index) {
+  const projectIndex = visibleProjectIndexes[index];
 
   const project = projects[projectIndex];
 
   if (!project) return;
-
+  currentProjectIndex = index;
   modalImage.src = project.image;
   modalImage.alt = project.title;
   modalTitle.textContent = project.title;
@@ -404,24 +413,61 @@ projectsGrid.addEventListener("click", function (event) {
   modalTechnologies.textContent = project.technologies.join(" - ");
   modalLiveDemo.href = project.liveDemo;
 
-  projectModal.style.display = "flex";
+  console.log("Selected:", project1.title);
+  console.log("Assigned URL:", modalLiveDemo);
+  previousProject.disabled = currentProjectIndex === 0;
+  nextProject.disabled =
+    currentProjectIndex === visibleProjectIndexes.length - 1;
+}
+//Previous button
+previousProject.addEventListener("click", function () {
+  if (currentProjectIndex > 0) {
+    showProject(currentProjectIndex - 1);
+  }
+});
 
+//Next button
+nextProject.addEventListener("click", function () {
+  if (currentProjectIndex < visibleProjectIndexes.length - 1) {
+    showProject(currentProjectIndex + 1);
+  }
+});
+
+projectsGrid.addEventListener("click", function (event) {
+  const card = event.target.closest(".project-card");
+  if (!card) return;
+
+  const projectIndex = Number(card.dataset.projectIndex);
+
+  const project = projects[projectIndex];
+
+  visibleProjectIndexes = Array.from(projectsGrid.children)
+    .filter(function (projectCard) {
+      return projectCard.style.display !== "none";
+    })
+    .map(function (projectCard) {
+      return Number(projectCard.dataset.projectIndex);
+    });
+
+  currentProjectIndex = visibleProjectIndexes.indexOf(projectIndex);
+
+  if (!project) return;
+  showProject(currentProjectIndex);
+
+  projectModal.style.display = "flex";
   document.documentElement.style.overflow = "hidden";
 
   modalClose.addEventListener("click", function () {
     projectModal.style.display = "none";
-
     document.body.style.overflow = "";
   });
 
   projectModal.addEventListener("click", function (event) {
     if (event.target === projectModal) {
       projectModal.style.display = "none";
-
       document.documentElement.style.overflow = "";
     }
   });
-
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
       projectModal.style.display = "none";
@@ -476,3 +522,8 @@ if (savedCategory) {
     savedButton.click();
   }
 }
+console.log(projects[1].liveDemo);
+console.log(document.getElementById("modalLiveDemo").href);
+
+console.log("Selected:", project1.title);
+console.log("Assigned URL:", modalLiveDemo);

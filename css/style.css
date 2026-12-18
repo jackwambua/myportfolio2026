@@ -1669,3 +1669,52 @@ CALL-TO-ACTION BANNER
     padding: 18px;
   }
 }
+
+/* Modal Navigation */
+.modal-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.modal-navigation button {
+  background: #012a2f;
+  color: #ffffff;
+  border: 1px solid #23dbf3;
+  padding: 10px 20px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
+}
+
+.modal-navigation button:hover:not(:disabled) {
+  background: #0e9b31c8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(7, 242, 215, 0.25);
+}
+
+.modal-navigation button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.modal-navigation button::disabled {
+  background: #cbd5e1;
+  border-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+  .modal-navigation button {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
