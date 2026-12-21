@@ -1718,3 +1718,118 @@ CALL-TO-ACTION BANNER
     font-size: 14px;
   }
 }
+
+/*==============================
+ NOTIFICATION SYSTEM
+================================*/
+.notification-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 99999;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: min(360px, calc(100% - 300px));
+
+  pointer-events: none;
+}
+
+.notification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 16px;
+
+  background: #ffffff;
+  color: #0f172a;
+
+  border-left: 5px solid #14b8a6;
+  border-radius: 9px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+  opacity: 0;
+  transform:
+    translateX(30px) transition opacity 0.3s ease,
+    transform 0.3s ease;
+
+  pointer-events: auto;
+}
+
+/*Visible state*/
+.notification.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.notification.error {
+  border-left-color: #dc2626;
+}
+
+.notification.success {
+  border-left-color: #16a34a;
+}
+
+.notification.warning {
+  border-left-color: #f59e0b;
+}
+
+.notification.info {
+  border-left-color: #14b8a6;
+}
+
+.notification-message {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.notification-close {
+  border: none;
+  background: transparent;
+
+  color: #64748b;
+  font-size: 22px;
+
+  cursor: pointer;
+  padding: 2px 5px;
+
+  line-height: 1;
+}
+
+.notification-close:hover {
+  color: #0f172a;
+}
+
+.dark-mode .notification {
+  background: #1e293b;
+  color: #f4ffff;
+}
+
+.dark-mode .notification-close {
+  color: #ffffff;
+}
+
+@media (max-width: 480px) {
+  .notification-container {
+    top: 12px;
+    right: 10px;
+    width: calc(100% - 20px);
+  }
+
+  .notification {
+    padding: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification {
+    transition: none;
+  }
+}

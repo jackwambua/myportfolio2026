@@ -229,6 +229,10 @@ form.addEventListener("submit", function (e) {
       console.error(error);
       alert("Failed to send message.");
     });
+
+  showNotification("Your message has been sent successfully!", "success");
+
+  showNotification("Message delivery failed. Please try again.", "error");
 });
 
 //MESSAGE CHARACTER COUNTER
@@ -489,6 +493,7 @@ filterButtons.forEach(function (button) {
     localStorage.setItem("projectCategory", selectedCategory);
 
     console.log("Selected:", selectedCategory);
+
     projectCards.forEach(function (card) {
       const categoryElement = card.querySelector(".project-category");
       if (categoryElement === null) {
@@ -503,6 +508,7 @@ filterButtons.forEach(function (button) {
         card.style.display = "none";
       }
     });
+
     const visibleProjects = Array.from(projectCards).filter(function (card) {
       return card.style.display !== "none";
     }).length;
@@ -513,17 +519,125 @@ filterButtons.forEach(function (button) {
     button.classList.add("active");
   });
 });
+
 const savedCategory = localStorage.getItem("projectCategory");
+
 if (savedCategory) {
   const savedButton = Array.from(filterButtons).find(
     (button) => button.dataset.category === savedCategory,
   );
+
   if (savedCategory) {
     savedButton.click();
   }
 }
+
 console.log(projects[1].liveDemo);
 console.log(document.getElementById("modalLiveDemo").href);
 
 console.log("Selected:", project1.title);
 console.log("Assigned URL:", modalLiveDemo);
+
+//============================
+//  Notification SYSTEM
+//===========================
+
+function showNotification(message, type = "info", duration = 4000) {
+  const container = document.getElementById("notificationContainer");
+
+  //Testing existence of container
+  if (!container) {
+    console.log("Notification container not found.");
+    return;
+  }
+
+  //Validating notification type
+  const allowedTypes = ["success", "error", "warning", "info"];
+
+  if (!allowedTypes.includes(type)) {
+    type = "info";
+  }
+
+  //Creating notification element
+  const notification = document.createElement("div");
+
+  notification.className = `notification $ {type}`;
+
+  notification.setAttribute("role", type === "error" ? "alert" : "status");
+
+  //Create message Element
+  const messageElement = document.createElement("span");
+
+  messageElement.className = "notification-message";
+  //textContent prevents HTML injection
+  messageElement.textContent = message;
+
+  //close button
+  const closeButton = document.createElement("button");
+
+  closeButton.className = "notification-close";
+  closeButton.textContent = "x";
+
+  closeButton.setAttribute("aria-label", "close notification");
+
+  //Adding elements to notification
+  notification.appendChild(messageElement);
+  notification.appendChild(closeButton);
+
+  //Adding notification to page
+  container.appendChild(notification);
+
+  //Showing notification
+  requestAnimationFrame(() => {
+    notification.classList.add("show");
+  });
+
+  //Removing notfn ftn
+  function removeNotification() {
+    notification.classList.remove("show");
+
+    setTimeout(() => {
+      notification.remove();
+    }, 300);
+  }
+
+  //Closing manually
+  closeButton.addEventListener("click", removeNotification);
+
+  //Automatic dismissal
+  let notificationTimer;
+
+  function startTimer() {
+    if (duration <= 0) return;
+
+    clearTimeout(notificationTimer);
+
+    notificationTimer = setTimeout(removeNotification, duration);
+  }
+
+  //Pausing dismissal while hovering
+  notification.addEventListener("mouseenter", () => {
+    clearTimeout(notificationTimer);
+  });
+
+  notification.addEventListener("mouseleave", startTimer);
+
+  //Pausing dismissal while key-board focused
+  notification.addEventListener("focusin", () => {
+    clearTimeout(notificationTimer);
+  });
+
+  notification.addEventListener("focusout", startTimer);
+
+  startTimer();
+}
+
+showNotification("Message sent successfully!", "success");
+
+showNotification("Something went wrong. Please try again.", "error");
+
+showNotification(" Please complete all required fields.", "warning");
+
+showNotification("Your download is starting.", "info");
+
+showNotification("Your changes have been saved.", "success", 8000);
